@@ -1,90 +1,223 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>vimub - MBV</title>
-<style>
-*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#f3f4f6}
-.h{background:#6d28d9;color:#fff;padding:14px;position:sticky;top:0;z-index:9}
-.h b{font-size:22px}.h span{color:#fde047}
-.search{background:#fff;border-radius:20px;padding:9px 12px;margin-top:10px;color:#888}
-.stories{display:flex;gap:12px;padding:12px;overflow:auto;background:#fff}
-.st{text-align:center;font-size:11px}.st i{display:block;width:52px;height:52px;border-radius:50%;background:linear-gradient(45deg,#ec4899,#f59e0b);color:#fff;font-style:normal;line-height:52px;font-size:22px}
-.card{background:#fff;margin:10px;border-radius:14px;padding:12px}
-.p{display:flex;gap:10px}.p img{width:90px;height:90px;border-radius:10px;object-fit:cover;background:#ddd}
-.btn{background:#6d28d9;color:#fff;border:0;padding:9px 14px;border-radius:20px}
-.btn2{background:#22c55e;color:#fff;border:0;padding:9px 14px;border-radius:20px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #ddd;z-index:9}
-.nav button{background:none;border:0;font-size:20px}
-.pop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;place-items:center}
-.pop .in{background:#fff;width:90%;max-width:400px;border-radius:16px;padding:16px}
-input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
-.chat{background:#f9fafb;border-radius:12px;padding:10px;height:180px;overflow:auto}
-.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;display:none;z-index:30}
-.sec{display:none}.sec.on{display:block}
-details{background:#fff;margin:10px;border-radius:12px;padding:12px}
+<!DOCTYPE html> <!-- Page start -->
+<html lang="en"> <!-- English page -->
+<head> <!-- Head settings -->
+<meta charset="UTF-8"> <!-- Emojis allowed -->
+<meta name="viewport" content="width=device-width,initial-scale=1"> <!-- Phone fit -->
+<title>vimub by MBV</title> <!-- Tab name -->
+<style> /* Style start */
+*{box-sizing:border-box;font-family:system-ui} /* Everything nice font */
+body{margin:0;background:#f3f4f6;padding-bottom:90px;transition:.3s} /* Light background */
+body.dark{background:#111;color:#fff} /* Dark mode background */
+body.dark .card,body.dark .prod,body.dark details{background:#222;color:#fff} /* Dark cards */
+.h{background:#6d28d9;color:#fff;padding:14px;position:sticky;top:0;z-index:10} /* Purple top */
+.h b{font-size:24px}.h span{color:#fde047} /* Logo */
+.search{background:#fff;border-radius:20px;padding:4px 8px;margin-top:10px;display:flex} /* Search bar */
+.search input{border:0;outline:0;flex:1;padding:9px} /* Search typing box */
+.iconBtn{background:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer} /* Round buttons */
+.stories{display:flex;gap:14px;padding:12px;overflow:auto;background:inherit} /* Stories row */
+.st{text-align:center;font-size:11px;min-width:58px;cursor:pointer} /* One story */
+.st:active{transform:scale(.92)} /* Tap shrinks */
+.st i{display:block;width:54px;height:54px;border-radius:50%;background:linear-gradient(45deg,#ec4899,#f59e0b,#6d28d9);color:#fff;font-style:normal;line-height:54px;font-size:22px;margin:0 auto 4px;box-shadow:0 0 0 2px #ec4899} /* Story circle */
+.card{background:#fff;color:#111;margin:10px;border-radius:16px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)} /* Card */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px} /* 2 column shop */
+.prod{background:#fff;color:#111;border-radius:14px;overflow:hidden;transition:.2s} /* Product */
+.prod:active{transform:scale(.97)} /* Tap effect */
+.prod img{width:100%;height:110px;object-fit:cover} /* Photo */
+.prod .in{padding:8px} /* Text in product */
+.btn{background:#6d28d9;color:#fff;border:0;padding:9px 14px;border-radius:20px;cursor:pointer} /* Purple btn */
+.btn2{background:#16a34a;color:#fff;border:0;padding:9px 14px;border-radius:20px;cursor:pointer} /* Green btn */
+.btnY{background:#f59e0b;color:#fff;border:0;padding:9px 14px;border-radius:20px} /* Yellow */
+.heart{font-size:20px;cursor:pointer} .heart.on{color:red} /* Like heart */
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;color:#111;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #ddd;z-index:10} /* Bottom menu */
+body.dark .nav{background:#222;color:#fff}
+.nav button{background:none;border:0;font-size:20px;cursor:pointer;color:inherit} /* Nav buttons */
+.nav button.active{color:#6d28d9;transform:scale(1.15)} /* Active page big purple */
+.nav button small{display:block;font-size:10px}
+.pop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:20;place-items:center} /* Popup dark */
+.pop .in{background:#fff;color:#111;width:92%;max-width:420px;border-radius:18px;padding:16px;max-height:92vh;overflow:auto;animation:up .25s} /* Popup box slides up */
+@keyframes up{from{transform:translateY(30px);opacity:0}} /* Animation up */
+input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px} /* Typing boxes */
+.chat{background:#f9fafb;color:#111;border-radius:12px;padding:10px;height:200px;overflow:auto} /* AI chat */
+.sec{display:none}.sec.on{display:block} /* Pages */
+details{background:#fff;color:#111;margin:10px;border-radius:14px;padding:14px} /* Lessons dropdown */
+.chip{display:inline-block;background:#ede9fe;color:#6d28d9;padding:6px 10px;border-radius:20px;margin:3px;font-size:12px;cursor:pointer} /* Category */
+.chip:active{transform:scale(.95)}
+.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;display:none;z-index:40} /* Toast */
+.dots span{animation:blink 1s infinite} .dots span:nth-child(2){animation-delay:.2s} .dots span:nth-child(3){animation-delay:.4s} /* Typing dots */
+@keyframes blink{50%{opacity:.2}} /* Blink */
+.quizBtn{display:block;width:100%;text-align:left;margin:5px 0;padding:10px;border-radius:10px;border:1px solid #ddd;background:#fff;cursor:pointer} /* Quiz options */
+.quizBtn.correct{background:#bbf7d0} .quizBtn.wrong{background:#fecaca} /* Correct green wrong red */
+input[type=range]{accent-color:#6d28d9} /* Slider purple */
+.cartBadge{background:red;color:#fff;border-radius:50%;padding:1px 6px;font-size:11px} /* Cart count */
+.storyView{position:fixed;inset:0;background:#000;color:#fff;z-index:50;display:none;place-items:center;text-align:center} /* Story full screen */
+.storyView img{width:100%;height:70vh;object-fit:cover} /* Story photo */
 </style>
 </head>
 <body>
 
-<div class="h"><b>vimub<span>.</span></b> <small>by MBV • Makerere</small>
-<div class="search">🔍 Search fridge, shoes, lessons...</div></div>
+<div class="h">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<b>vimub<span>.</span></b> <small>by MBV</small>
+<div>
+<button class="iconBtn" onclick="toggleDark()">🌙</button>
+<button class="iconBtn" onclick="openCart()">🛒<span class="cartBadge" id="cartCount">0</span></button>
+</div>
+</div>
+<div class="search"><span style="padding:9px">🔍</span><input id="searchInput" placeholder="Search fridge, shoes, phone... live" oninput="liveSearch()"></div>
+<div style="margin-top:8px">
+<span class="chip" onclick="filterCat('All')">All</span><span class="chip" onclick="filterCat('Fridge')">🧊 Fridge</span><span class="chip" onclick="filterCat('Shoes')">👟 Shoes</span><span class="chip" onclick="filterCat('Phone')">📱 Phone</span><span class="chip" onclick="go('lessons')">🎓 Lessons</span>
+</div>
+</div>
 
 <div class="stories">
-<div class="st"><i>+</i>Post</div><div class="st"><i>🧊</i>Fridge</div><div class="st"><i>👟</i>Shoes</div><div class="st"><i>🚗</i>Jet</div><div class="st"><i>🎓</i>MBV</div><div class="st"><i>☁️</i>Drive</div>
+<div class="st" onclick="openPost()"><i>+</i>Post</div>
+<div class="st" onclick="openStory(0)"><i>🧊</i>Fridge</div>
+<div class="st" onclick="openStory(1)"><i>👟</i>Shoes</div>
+<div class="st" onclick="openStory(2)"><i>✈️</i>Jet</div>
+<div class="st" onclick="go('lessons')"><i>🎓</i>MBV</div>
+<div class="st" onclick="go('profile');document.getElementById('p-cloud').open=true"><i>☁️</i>Drive</div>
 </div>
 
 <div id="home" class="sec on">
-<div class="card"><div class="p"><img src="https://picsum.photos/200?1"><div><b>LG Fridge - UGX 300,000</b><br><small>Makerere • Negotiable</small><br><br><button class="btn2" onclick="toast('💬 Seller contacted')">Chat Seller</button> <button class="btn" onclick="toast('❤️ Saved')">Save</button></div></div></div>
-<div class="card"><div class="p"><img src="https://picsum.photos/200?2"><div><b>Air Force Shoes - UGX 80,000</b><br><small>Size 42 • Kampala</small><br><br><button class="btn2" onclick="toast('💬 Seller contacted')">Chat Seller</button></div></div></div>
-<div class="card"><b>🤖 Ask vimub AI</b><div class="chat" id="chatBox"><div><b>V vimub AI:</b> Bro ask me anything - fridge, school fees, jet engine, post ad</div></div><input id="aiInput" placeholder="Type here bro... e.g explain maths simply"><button class="btn" style="width:100%" onclick="askAI()">Send to AI</button></div>
+<div class="card" style="background:linear-gradient(90deg,#6d28d9,#ec4899);color:#fff">
+<b>Welcome bro 👋 Tap anything, it moves.</b><br><small>Buy, sell, learn, save fees.</small><br><br>
+<button class="btnY" onclick="openPost()">+ Post to Sell</button> <button class="btn" style="background:#fff;color:#6d28d9" onclick="go('trending')">🔥 Trending</button>
+</div>
+<p style="margin:10px"><b>Shop for you</b> <small id="resultCount"></small></p>
+<div id="productGrid" class="grid"></div>
+
+<div class="card">
+<b>🤖 vimub AI - tap, type, Enter</b>
+<div class="chat" id="chatBox"><div><b>V:</b> Bro ask me fridge, jet, fees - I open page for you.</div></div>
+<input id="aiInput" placeholder="e.g explain jet engine simply">
+<button class="btn" style="width:100%" onclick="askAI()">Send</button>
+</div>
 </div>
 
-<div id="trending" class="sec"><div class="card"><h3>🔥 Trending in Makerere</h3><p>🧊 Fridge UGX 300k<br>👟 Shoes UGX 80k<br>📱 iPhone 11 UGX 650k<br>🛏️ Hostel bed UGX 150k</p></div></div>
+<div id="trending" class="sec">
+<div class="card"><h3>🔥 Trending</h3><p>🧊 Fridge 300k • 👟 Shoes 80k • 📱 iPhone 650k • 🛏️ Bed 150k</p><button class="btn2" onclick="go('home')">Shop Now</button></div>
+</div>
 
-<div id="lessons" class="sec"><div class="card"><h3>🎓 Learn with MBV</h3><p>Jet Engine - How it works<br>Maths - Fractions in 5 mins<br>School Fees - Anchoring trick</p><button class="btn" onclick="toast('▶ Lesson starting soon')">Start Lesson</button></div></div>
+<div id="lessons" class="sec">
+<details open><summary>✈️ Jet Engine</summary><p>1 Suck, 2 Squeeze, 3 Burn, 4 Blow</p>
+<h4>Quiz bro:</h4><p>What comes after Squeeze?</p>
+<button class="quizBtn" onclick="quiz(this,true)">Burn 🔥</button>
+<button class="quizBtn" onclick="quiz(this,false)">Sleep 😴</button>
+<button class="quizBtn" onclick="quiz(this,false)">Eat 🍔</button>
+<p id="quizScore">Score: 0</p></details>
+
+<details><summary>💰 Fees Slider - drag it</summary>
+<p>Your real fee: <b id="feeLabel">400,000</b></p>
+<input type="range" id="feeRange" min="50000" max="2000000" step="10000" value="400000" oninput="calcFee()">
+<p id="feeResult"></p></details>
+</div>
 
 <div id="profile" class="sec">
-<details id="p-mbv"><summary><b>🎓 MBV School Fees</b></summary><p>Anchoring: Start high, buyer will negotiate down to your real price. Fees paid = study well.</p></details>
-<details id="p-cloud"><summary><b>☁️ MBV Cloud Drive</b></summary><p>Your files on this phone:</p><div id="driveList"></div><input type="file" id="driveFile" onchange="saveFile()"><button class="btn2" onclick="toast('☁️ Uploaded to your Drive')">Upload</button></details>
-<details><summary><b>👤 My Profile - vimub</b></summary><p>Makerere • MBV Company</p></details>
+<div class="card" style="text-align:center">👤<br><b>vimub</b><br><small>Makerere • MBV</small><p>❤️ Liked: <span id="likedCount">0</span> • 🛒 Cart: <span id="profCart">0</span></p></div>
+<details id="p-cloud"><summary>☁️ MBV Cloud Drive</summary><div id="driveList"><p>📁 No files yet</p></div><input type="file" id="driveFile" onchange="saveFile()"><button class="btn2" style="width:100%" onclick="toast('☁️ Saved')">Save</button></details>
+<details><summary>⚙️ My Ads</summary><p id="myAds">None yet</p></details>
 </div>
 
-<div class="pop" id="postPop"><div class="in"><h3>Post an Ad</h3><input id="postName" placeholder="Item name e.g Fridge"><input id="postPrice" placeholder="Price UGX"><select><option>Makerere</option><option>Kampala</option><option>Mukono</option></select><button class="btn2" style="width:100%" onclick="postAd()">Post Now</button><button class="btn" style="width:100%;margin-top:6px;background:#eee;color:#000" onclick="document.getElementById('postPop').style.display='none'">Close</button></div></div>
+<!-- PRODUCT DETAIL -->
+<div class="pop" id="detailPop"><div class="in"><img id="dImg" style="width:100%;border-radius:12px"><h3 id="dName"></h3><p id="dPrice"></p><p id="dLoc"></p>
+<label>Qty</label><input id="dQty" type="number" value="1" min="1" oninput="updateDetail()">
+<p><b>Total: <span id="dTotal"></span></b></p>
+<button class="btn2" style="width:100%" onclick="addToCartFromDetail()">Add to Cart 🛒</button>
+<button class="btn" style="width:100%;margin-top:6px;background:#eee;color:#000" onclick="closePop('detailPop')">Close</button></div></div>
 
-<div class="nav"><button onclick="go('home')">🏠</button><button onclick="go('trending')">🔥</button><button onclick="document.getElementById('postPop').style.display='grid'">➕</button><button onclick="go('lessons')">🎓</button><button onclick="go('profile')">👤</button></div>
+<!-- CART -->
+<div class="pop" id="cartPop"><div class="in"><h3>🛒 Your Cart</h3><div id="cartList"><p>Cart empty bro, add something</p></div><h4>Total: UGX <span id="cartTotal">0</span></h4>
+<button class="btn2" style="width:100%" onclick="checkout()">Checkout on WhatsApp</button>
+<button class="btn" style="width:100%;margin-top:6px;background:#eee;color:#000" onclick="closePop('cartPop')">Close</button></div></div>
+
+<!-- POST -->
+<div class="pop" id="postPop"><div class="in"><h3>Post Ad</h3><input id="postName" placeholder="Name e.g Fridge"><input id="postPrice" type="number" placeholder="Price UGX"><select id="postCat"><option>Fridge</option><option>Shoes</option><option>Phone</option><option>Other</option></select><textarea id="postDesc" placeholder="Describe..."></textarea><button class="btn2" style="width:100%" onclick="postAd()">Post Now</button><button class="btn" style="width:100%;margin-top:6px;background:#eee;color:#000" onclick="closePop('postPop')">Close</button></div></div>
+
+<!-- CHAT SELLER -->
+<div class="pop" id="chatPop"><div class="in"><h3 id="chatTitle">Seller</h3><div class="chat" id="sellerChat"><div><b>Seller:</b> Bro available, negotiable</div></div><input id="sellerMsg" placeholder="Message..."><button class="btn" style="width:100%" onclick="sendSeller()">Send</button><button class="btn" style="width:100%;margin-top:6px;background:#eee;color:#000" onclick="closePop('chatPop')">Close</button></div></div>
+
+<!-- STORY VIEWER -->
+<div class="storyView" id="storyView"><div style="width:100%" onclick="nextStory()"><img id="storyImg"><h2 id="storyText"></h2><p>Tap anywhere for next bro →</p><button class="btn" onclick="event.stopPropagation();closeStory()">Close</button></div></div>
+
+<div class="nav">
+<button id="nav-home" class="active" onclick="go('home')">🏠<small>Home</small></button>
+<button id="nav-trending" onclick="go('trending')">🔥<small>Trending</small></button>
+<button onclick="openPost()" style="font-size:26px">➕</button>
+<button id="nav-lessons" onclick="go('lessons')">🎓<small>Learn</small></button>
+<button id="nav-profile" onclick="go('profile')">👤<small>Profile</small></button>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
-// ===== PUT YOUR KEY HERE BRO =====
-const GEMINI_KEY = "PASTE_YOUR_KEY_HERE";
-// =================================
+let products=[ // Shop list
+{name:"LG Fridge",price:300000,cat:"Fridge",loc:"Makerere",img:"https://picsum.photos/400?11",liked:false},
+{name:"Air Force Shoes",price:80000,cat:"Shoes",loc:"Kampala",img:"https://picsum.photos/400?12",liked:false},
+{name:"iPhone 11",price:650000,cat:"Phone",loc:"Makerere",img:"https://picsum.photos/400?13",liked:false},
+{name:"HP Laptop",price:450000,cat:"Phone",loc:"Mukono",img:"https://picsum.photos/400?14",liked:false},
+{name:"Hostel Bed",price:150000,cat:"Other",loc:"Makerere",img:"https://picsum.photos/400?15",liked:false},
+{name:"Sneakers",price:120000,cat:"Shoes",loc:"Kampala",img:"https://picsum.photos/400?16",liked:false}
+];
+let cart=[], current=null, score=0, storyIdx=0;
+let stories=[{img:"https://picsum.photos/600?21",txt:"🧊 Fridge 300k Makerere"},{img:"https://picsum.photos/600?22",txt:"👟 Shoes 80k Kampala"},{img:"https://picsum.photos/600?23",txt:"✈️ Jet Lesson - Suck Squeeze Burn Blow"}];
 
-function go(id){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
-function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
-function addChat(who,html){let b=document.getElementById('chatBox');b.innerHTML+=`<div>${html}</div>`;b.scrollTop=b.scrollHeight}
-function postAd(){let n=document.getElementById('postName').value||'Item';let p=document.getElementById('postPrice').value||'0';document.getElementById('home').insertAdjacentHTML('afterbegin',`<div class="card"><b>${n} - UGX ${p}</b><br><small>Just posted by you</small></div>`);document.getElementById('postPop').style.display='none';go('home');toast('✅ Posted bro')}
-function saveFile(){let f=document.getElementById('driveFile').files[0];if(f)document.getElementById('driveList').innerHTML+=`<p>📁 ${f.name}</p>`}
-
-async function askAI(){
-let v=document.getElementById('aiInput').value.trim(); if(!v)return;
-let low=v.toLowerCase();
-addChat('me',`<b>You:</b> ${v}`); document.getElementById('aiInput').value='';
-addChat('ai',`<b>V vimub AI:</b> thinking bro...`);
-if(low.includes('fridge')) setTimeout(()=>go('trending'),400);
-if(low.includes('post')||low.includes('sell')) setTimeout(()=>document.getElementById('postPop').style.display='grid',400);
-if(low.includes('jet')||low.includes('engine')) setTimeout(()=>go('lessons'),400);
-if(low.includes('school')||low.includes('fee')) setTimeout(()=>{go('profile');document.getElementById('p-mbv').open=true},400);
-if(low.includes('cloud')||low.includes('drive')) setTimeout(()=>{go('profile');document.getElementById('p-cloud').open=true},400);
-try{
-let res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_KEY}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:`You are vimub AI for Makerere Kampala students. Speak simple bro English, short. User: ${v}`}]}]})});
-let data=await res.json();
-let reply=data.candidates?.[0]?.content?.parts?.[0]?.text || "Bro try again";
-document.getElementById('chatBox').lastElementChild.innerHTML=`<b>V vimub AI:</b> ${reply}`;
-}catch(e){document.getElementById('chatBox').lastElementChild.innerHTML=`<b>V vimub AI:</b> Bro check key pasted correctly between quotes.`}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+function render(list){ // Show products
+let g=document.getElementById('productGrid'); g.innerHTML='';
+document.getElementById('resultCount').textContent='('+list.length+' items)';
+list.forEach((p)=>{ // Each product card, tap photo opens detail
+let i=products.indexOf(p);
+g.innerHTML+=`<div class="prod"><img src="${escapeHTML(p.img)}" onclick="openDetail(${i})"><div class="in"><span class="chip">${escapeHTML(p.cat)}</span> <span class="heart ${p.liked?'on':''}" onclick="toggleLike(${i},this)">❤️</span><br><b>${escapeHTML(p.name)}</b><br>UGX ${p.price.toLocaleString()}<br><small>${escapeHTML(p.loc)}</small><br><br><button class="btn2" onclick="addCart(${i})">Add 🛒</button> <button class="btn" onclick="openChat(${i})">Chat</button></div></div>`;
+});
 }
-document.getElementById('aiInput').addEventListener('keydown',e=>{if(e.key==='Enter')askAI()});
+render(products);
+
+function liveSearch(){let q=document.getElementById('searchInput').value.toLowerCase(); render(products.filter(p=>p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)||p.loc.toLowerCase().includes(q)))} // Live search
+function filterCat(c){render(c=='All'?products:products.filter(p=>p.cat==c)); go('home')} // Category filter
+function toggleLike(i,el){products[i].liked=!products[i].liked; el.classList.toggle('on',products[i].liked); document.getElementById('likedCount').textContent=products.filter(p=>p.liked).length; toast(products[i].liked?'❤️ Liked':'Removed')} // Like
+function go(id){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));let n=document.getElementById('nav-'+id); if(n)n.classList.add('active'); window.scrollTo(0,0)} // Page change + nav highlight
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)} // Toast
+function toggleDark(){document.body.classList.toggle('dark'); toast('🌙 Mode changed')} // Dark mode
+function closePop(id){document.getElementById(id).style.display='none'} // Close popup
+function openPost(){document.getElementById('postPop').style.display='grid'} // Open post
+
+function openDetail(i){current=products[i]; document.getElementById('dImg').src=current.img; document.getElementById('dName').textContent=current.name; document.getElementById('dPrice').textContent='UGX '+current.price.toLocaleString(); document.getElementById('dLoc').textContent=current.loc; document.getElementById('dQty').value=1; updateDetail(); document.getElementById('detailPop').style.display='grid'} // Big product view
+function updateDetail(){let q=Number(document.getElementById('dQty').value||1); document.getElementById('dTotal').textContent='UGX '+(current.price*q).toLocaleString()} // Total qty
+function addCart(i){cart.push({...products[i],qty:1}); updateCart(); toast('🛒 Added '+products[i].name)} // Add 1
+function addToCartFromDetail(){let q=Number(document.getElementById('dQty').value||1); cart.push({...current,qty:q}); updateCart(); closePop('detailPop'); toast('🛒 Added x'+q)} // Add from detail
+function updateCart(){document.getElementById('cartCount').textContent=cart.length; document.getElementById('profCart').textContent=cart.length; let total=cart.reduce((a,c)=>a+c.price*c.qty,0); document.getElementById('cartTotal').textContent=total.toLocaleString(); let list=document.getElementById('cartList'); if(!cart.length){list.innerHTML='<p>Empty bro</p>';return} list.innerHTML=cart.map((c,idx)=>`<p>${escapeHTML(c.name)} x${c.qty} - UGX ${(c.price*c.qty).toLocaleString()} <button onclick="removeCart(${idx})">❌</button></p>`).join('')} // Cart list
+function removeCart(i){cart.splice(i,1); updateCart()} // Remove
+function openCart(){document.getElementById('cartPop').style.display='grid'; updateCart()} // Open cart
+function checkout(){if(!cart.length){toast('Cart empty bro');return} let msg=cart.map(c=>c.name+' x'+c.qty).join(', '); let total=cart.reduce((a,c)=>a+c.price*c.qty,0); window.open('https://wa.me/?text='+encodeURIComponent('Bro I want: '+msg+' Total UGX '+total.toLocaleString()+' from vimub'))} // WhatsApp checkout
+
+function openChat(i){document.getElementById('chatTitle').textContent=products[i].name; document.getElementById('chatPop').style.display='grid'} // Seller chat
+function sendSeller(){let m=document.getElementById('sellerMsg').value; if(!m)return; document.getElementById('sellerChat').innerHTML+=`<div><b>You:</b> ${escapeHTML(m)}</div><div><b>Seller:</b> Okay bro meet Makerere gate</div>`; document.getElementById('sellerMsg').value=''} // Send seller msg
+
+function postAd(){let n=document.getElementById('postName').value||'My Item'; let pr=Number(document.getElementById('postPrice').value||50000); let c=document.getElementById('postCat').value; products.unshift({name:n,price:pr,cat:c,loc:"Makerere",img:"https://picsum.photos/400?"+Math.floor(Math.random()*100),liked:false}); render(products); document.getElementById('myAds').textContent=n+' UGX '+pr.toLocaleString(); closePop('postPop'); go('home'); toast('✅ Posted live bro')} // Post ad interactive
+
+function openStory(i){storyIdx=i; showStory()} // Story start
+function showStory(){document.getElementById('storyView').style.display='grid'; document.getElementById('storyImg').src=stories[storyIdx].img; document.getElementById('storyText').textContent=stories[storyIdx].txt} // Show story
+function nextStory(){storyIdx=(storyIdx+1)%stories.length; showStory()} // Next story
+function closeStory(){document.getElementById('storyView').style.display='none'} // Close story
+
+function quiz(btn,ok){document.querySelectorAll('.quizBtn').forEach(b=>b.disabled=true); if(ok){btn.classList.add('correct'); score++; toast('🎉 Correct bro')}else{btn.classList.add('wrong'); toast('❌ Wrong, answer is Burn')} document.getElementById('quizScore').textContent='Score: '+score} // Quiz
+function calcFee(){let v=Number(document.getElementById('feeRange').value); document.getElementById('feeLabel').textContent=v.toLocaleString(); let a=Math.round(v*1.5); document.getElementById('feeResult').innerHTML=`Tell buyer: <b>UGX ${a.toLocaleString()}</b><br><small>He negotiates to your fee</small>`} // Slider fee
+calcFee();
+function saveFile(){let f=document.getElementById('driveFile').files[0]; if(f){document.getElementById('driveList').innerHTML+=`<p>📁 ${escapeHTML(f.name)}</p>`; toast('☁️ Saved '+f.name)}} // Drive
+
+async function askAI(){ // AI interactive with typing dots
+let v=document.getElementById('aiInput').value.trim(); if(!v)return;
+let box=document.getElementById('chatBox'); let low=v.toLowerCase();
+box.innerHTML+=`<div><b>You:</b> ${escapeHTML(v)}</div>`; document.getElementById('aiInput').value='';
+box.innerHTML+=`<div><b>V:</b> <span class="dots"><span>.</span><span>.</span><span>.</span></span></div>`; box.scrollTop=box.scrollHeight;
+if(low.includes('fridge')) setTimeout(()=>go('trending'),600);
+if(low.includes('post')||low.includes('sell')) setTimeout(openPost,600);
+if(low.includes('jet')||low.includes('engine')) setTimeout(()=>go('lessons'),600);
+if(low.includes('fee')||low.includes('school')) setTimeout(()=>go('lessons'),600);
+if(low.includes('cart')) setTimeout(openCart,600);
+try{let prompt="You are vimub AI for Makerere students, simple bro English short. User: "+v; let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)); if(!r.ok)throw new Error('AI service returned '+r.status); let reply=await r.text(); box.lastElementChild.innerHTML=`<b>V:</b> ${escapeHTML(reply)}`;}catch(e){box.lastElementChild.textContent='V: Network slow bro try again'}
+box.scrollTop=box.scrollHeight;
+}
+document.getElementById('aiInput').addEventListener('keydown',e=>{if(e.key==='Enter')askAI()}); // Enter sends
 </script>
 </body>
 </html>
